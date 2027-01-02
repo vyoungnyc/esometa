@@ -1,0 +1,101 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width"><meta name=color-scheme content=dark><meta name=theme-color content="#111214"><meta name=robots content="noindex,nofollow,noarchive"><title>Privacy and legal, ESO Builds</title><script type=speculationrules>{"prefetch":[{"where":{"selector_matches":".trials a,.menu a"},"eagerness":"moderate"}]}</script><style>
+:root{color-scheme:dark;--bg:#111214;--card:#1a1b1e;--alt:#141517;--line:#303237;--ink:#eceae5;--soft:#a0a3ab;--gold:#e8b44c;--fill:#4a3f22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:1240px;margin:auto;padding:0 24px}header{padding-top:28px}h1{font-size:30px;margin:0;letter-spacing:-.01em}
+h2{font-size:26px;margin:32px 0 4px;padding-left:12px;border-left:3px solid var(--gold)}h3{font-size:18px;margin:32px 0 10px;color:var(--gold)}
+p{margin:4px 0 12px;color:var(--soft);max-width:75ch}a{color:var(--gold)}
+nav{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);margin-top:16px}
+nav div{max-width:1240px;margin:auto;padding:4px 16px 0;display:flex;flex-wrap:wrap}
+nav a{padding:7px 10px;color:var(--soft);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--gold)}
+.roles{border:0;margin:0 auto;min-width:0;max-width:1240px;padding:12px 24px;display:flex;gap:6px;overflow-x:auto}.roles input{position:absolute;opacity:0}
+.classes{border:0;margin:14px 0 0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:6px}.classes input{position:absolute;opacity:0}
+:is(.roles,.classes) label{padding:4px 14px;white-space:nowrap;border:1px solid var(--line);border-radius:4px;color:var(--soft);cursor:pointer;font-size:14px}
+.classes label{padding:4px 9px}.roles input:checked+label,.classes label:has(:checked){background:var(--fill);color:var(--ink);border-color:var(--gold)}
+.roles input:focus-visible+label,.classes label:has(:focus-visible){outline:2px solid var(--gold)}
+body:has(#teams:target,#trash-pulls:target) .roles{display:none}
+body:has(#show-tanks:checked) .role:not(.tanks),body:has(#show-healers:checked) .role:not(.healers),body:has(#show-dps:checked) .role:not(.dps),body:has(#show-off-dps:checked) .role:not(.off-dps),
+body:has(#show-healer-pairs:checked) .role:not(.healer-pairs),body:has(#show-tank-pairs:checked) .role:not(.tank-pairs){display:none}
+section{display:none;padding-bottom:48px;scroll-margin-top:140px}section:target,main:not(:has(section:target)) section:first-child{display:block}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{padding:8px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+tr:first-child>*{border-top:0}tr:nth-child(odd) td{background:var(--alt)}th{font-size:13px;color:var(--gold);font-weight:600}
+td.num,.num{font-variant-numeric:tabular-nums;white-space:nowrap}tr td.meter{min-width:110px;background:linear-gradient(90deg,var(--fill) var(--w),transparent var(--w))}
+small{color:var(--soft);font-size:13px}:is(.healer-pairs,.tank-pairs,.chips) .set{color:var(--gold)}.mythic,.set.mythic{color:#f5823b}.class{color:var(--gold);font-weight:600}.is-stamina{color:#7bd88f}.is-magicka{color:#7ab6ff}
+.build{background:var(--card);border:1px solid var(--line);border-radius:4px;margin-bottom:10px}
+.part{margin:10px 0;clear:both}.part>summary{padding:10px 0;color:var(--gold);cursor:pointer}.part>summary h3{display:inline;margin:0 6px 0 2px}.part>summary:hover h3{text-decoration:underline}
+:is(.healer-pairs,.tank-pairs) th{font-size:17px;color:var(--ink)}:is(.healer-pairs,.tank-pairs) table:not(.pairs){table-layout:fixed}.pairs div+div{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}.pairs tr>:is(:nth-child(4),:nth-child(7)){border-left:2px solid var(--soft)}.pairs tr:first-child>:nth-child(n+2){border-left:2px solid var(--soft)}.pairs :is(th,.meter){vertical-align:middle}.pairs :is(tr:first-child th,.meter){text-align:center}.numbers{display:flex;gap:16px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.chips>small{align-self:center}.chips+.build{margin-top:12px}.chips>span{padding:1px 8px;border:1px solid var(--line);border-radius:4px;font-size:13px}.chips b{color:var(--gold)}.chips .set~b{color:var(--ink)}
+.average{text-align:right;min-width:58px;line-height:1.2}:is(.average,.num)>a,.average b a{color:inherit;text-decoration-color:var(--soft);text-underline-offset:3px}a:hover{text-decoration-color:currentColor}.alike{width:100px}.average b{font-size:22px;font-variant-numeric:tabular-nums}
+.extra{display:block}@media(min-width:1180px){.extra{font-size:12.5px}}
+.build>summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 20px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}
+.build>summary>.skills{grid-column:3}.build>summary::-webkit-details-marker{display:none}.build strong{font-size:16px}
+.build>summary .more::after{content:"Show gear"}.build[open]>summary .more::after{content:"Hide gear"}.more{color:var(--gold);font-size:13px;text-decoration:underline}
+.skills{display:grid;gap:6px}.bar{display:flex;gap:6px}.bar img{width:42px;height:42px;border:1px solid var(--line);background:var(--alt);font-size:9px;overflow:hidden}
+.bar>:nth-child(6){margin-left:12px}.bar img{display:block}:is(.bar,.slots) i{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid var(--line);color:var(--soft);font-style:normal}
+.slots i{width:32px;height:32px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}td button:hover{color:var(--gold);text-decoration:underline}
+.why{border-bottom:2px dotted var(--soft);cursor:help;line-height:1.1}button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}.bar button:hover img{border-color:var(--gold)}
+.popup{width:min(480px,calc(100vw - 32px));max-height:80vh;overflow:auto;padding:20px;border:1px solid var(--gold);border-radius:6px;background:var(--card);color:var(--ink)}
+.popup::backdrop{background:#0009}.popup h3{margin:0 0 12px;display:flex;gap:12px;align-items:center}.popup img{width:48px;height:48px;border:1px solid var(--line)}
+.popup p{color:var(--ink)}.popup dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 14px}.popup dt{color:var(--gold)}.popup dd{margin:0}.popup dd small{display:block}
+.popup .end{display:flex;justify-content:space-between;margin-top:14px}.popup .end button{color:var(--gold);text-decoration:underline}.inside{display:grid;grid-template-columns:minmax(260px,2fr) 5fr;gap:14px;padding:0 16px 16px}
+.inside>*{min-width:0;align-self:start}.variant{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:0 16px 14px}
+.slots td{padding:6px 10px;width:50%}.slots span,.slots button{display:flex;gap:8px;align-items:center;line-height:1.3}.slots b{font-weight:400}
+.slots img,.meal img{width:32px;height:32px;flex:none;border:1px solid var(--line);font-size:0}
+.extras h5{margin:14px 0 4px;font-size:13px;color:var(--gold)}.extras ul{margin:0 0 8px;padding:0;list-style:none}.extras li{margin:3px 0;line-height:1.3}
+.meal{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink)}.split{display:flex;gap:2px;margin:3px 0;font-size:12px;line-height:1.7}
+.split span{min-width:0;padding:0 6px;overflow:hidden;white-space:nowrap;background:var(--fill)}.split span+span{background:var(--line)}
+.group .bar img{width:30px;height:30px}.group .bar{gap:3px}.group .skills{gap:3px}.group td{min-width:90px}.group details{margin-top:4px}
+.group summary{color:var(--gold);font-size:13px;cursor:pointer;text-decoration:underline}
+.pull{border:1px solid var(--line);border-radius:4px;margin-bottom:6px;background:var(--card)}.pull>summary{display:grid;gap:4px 16px;padding:10px 14px;cursor:pointer;
+grid-template-columns:64px 150px 90px 150px 1fr;align-items:center;list-style:none}.pull>summary::-webkit-details-marker{display:none}
+.pull>summary:hover,.pull[open]>summary{color:var(--gold)}.pull .meter{padding:3px 8px;background:linear-gradient(90deg,var(--fill) var(--w),transparent var(--w))}
+.pull>.scroll,.pull>p{margin:0 14px 14px}
+.slider{display:flex;gap:12px;margin-bottom:12px;line-height:24px;color:var(--gold);font-weight:600}.track{flex:1;max-width:560px}.axis{margin:0;text-align:center;font-size:14px;color:var(--ink)}.track input{display:block;width:100%;height:24px;margin:0;appearance:none;background:linear-gradient(var(--line),var(--line)) center/100% 4px no-repeat;cursor:pointer}
+.track input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold)}
+.track input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--gold)}
+.amount{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-bottom:12px;font-size:14px}.amount p{margin:0}.amount select{padding:2px 4px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px}
+.marks{position:relative;height:24px;margin:0 9px}.marks span{position:absolute;translate:-50%;font-size:12px;line-height:1.2;font-weight:400;color:var(--soft)}.marks span::before{content:"";display:block;width:1px;height:5px;margin:0 auto 2px;background:var(--soft)}
+.teams{float:right;width:480px;margin:32px 0 2px 24px}.teams>div{margin-bottom:12px;padding:10px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.teams :is(.list,.shown){display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.teams p{grid-column:1/-1;margin:0 16px 6px}.teams h3{margin:0 16px 2px;font-size:15px;text-align:center}.teams small{display:block;margin:0 16px 6px;text-align:center}.teams button{display:block;width:100%;padding:1px 16px;font-size:14px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.teams .shown:has(+.pages button){min-height:108px;align-content:start}.pages{display:flex;justify-content:center;gap:4px}.teams .pages button{width:auto;min-width:28px;margin-top:4px;padding:2px 6px;border-radius:4px;text-align:center}.teams .pages [aria-current=true]{background:var(--fill);color:var(--gold)}
+.share{white-space:nowrap}strong .share{font-size:13px;font-weight:400;color:var(--soft)}.teams button:hover,.teams button:focus-visible{background:var(--fill)}.teams~.role .build,.teams~.role .scroll{clear:right}
+.popup.whole{width:min(1240px,calc(100vw - 32px));max-height:88vh}.still{position:sticky;z-index:1;top:-20px;display:grid;grid-template-columns:1fr auto;margin:-20px -20px 0;padding:14px 20px 10px;background:var(--card)}.popup .still>*{margin:0}
+@media(min-width:1000px){.group>table:not(:has([open])){table-layout:fixed;:is(th,td):is(:nth-child(1),:nth-child(5)){width:8%}:is(th,td):nth-child(2){width:27%}:is(th,td):nth-child(4){width:20%}}}
+.popup .tools{grid-area:1/2/3/3;align-self:center;display:flex;margin-right:-13px}.tools button{width:40px;height:40px;color:var(--soft);font-size:22px;font-weight:300;line-height:1;text-align:center}.tools button:hover{color:var(--ink)}.tools :disabled{opacity:.3;pointer-events:none}
+.tip{inset:auto;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none}
+.tip.scripts{width:310px;padding:12px 16px;border:1px solid var(--gold);border-radius:4px;background:var(--card);color:var(--ink);font-size:14px;line-height:1.4}
+.scripts h4{margin:0 0 8px;font-size:17px;color:var(--gold)}.scripts b{display:block}.scripts p{margin:0 0 6px}
+.top{display:flex;gap:20px}.menu{position:relative}.menu summary{color:var(--gold);cursor:pointer;text-decoration:underline}
+.menu div{position:absolute;z-index:2;top:100%;left:0;padding:6px 0;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 20px #0004}
+.menu a{display:block;padding:6px 16px;white-space:nowrap;text-decoration:none}.menu a:hover,.menu a:focus-visible{background:var(--fill);color:var(--ink)}
+.trials{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;padding:20px 0 48px}
+.trials article{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 18px}
+.trials h2{font-size:19px;margin:0;padding:0;border:0}.trials .menu div{left:auto;right:0;width:max-content;max-width:calc(100vw - 60px)}.trials .menu a{white-space:normal}
+.synced{position:fixed;z-index:3;inset:auto 0 0;padding:8px 48px;text-align:center;background:var(--card);border-top:1px solid var(--line);color:var(--soft)}
+.synced[hidden]{display:none}body:has(.synced:not([hidden])){padding-bottom:72px}.synced time{color:var(--ink)}.synced span{display:inline-block;margin:3px 12px}
+.synced a{display:inline-block;margin-left:6px;padding:3px 14px;border-radius:6px;background:#fd0;color:#000;font-weight:600;text-decoration:none}.synced a:hover{background:#ffe54d}
+.synced button{position:absolute;right:8px;top:50%;translate:0 -50%;width:36px;height:36px;text-align:center;font-size:22px;line-height:1}.synced button:hover{color:var(--gold)}
+.taunts{display:grid;grid-template-columns:repeat(2,auto) 1fr;gap:1px 14px;margin:4px 0;font-size:14px;color:var(--ink)}.taunts b{text-align:right}.taunts i{font-style:normal;color:var(--soft)}.taunts i:nth-child(2){grid-column:2/-1}
+.new{display:none!important}:is(.build,.group) .mythic{color:inherit}.legal{max-width:800px;margin-left:max(0px,(100% - 1240px)/2);padding-bottom:60px}.legal h2{font-size:20px}.legal li{margin-bottom:8px;color:var(--soft)}.legal strong{color:var(--ink)}
+@media(max-width:820px){nav div{flex-wrap:nowrap;overflow-x:auto}.teams{float:none;width:auto;margin-left:0}.teams .shown:has(+.pages button){min-height:216px}.pull>summary{grid-template-columns:1fr 1fr}.build>summary,.inside{grid-template-columns:1fr}.build>summary>.skills{grid-column:auto}.numbers{flex-wrap:wrap}.average{text-align:left}.bar img{width:36px;height:36px}body:has(.synced:not([hidden])){padding-bottom:110px}}
+</style><script>var myClass;try{const look=new URLSearchParams(location.search).get("look");if(look)localStorage.look=look;
+if(localStorage.look==1){myClass=localStorage.play;document.querySelector("style").remove();
+document.write('<link rel=stylesheet href=/looks/1.css?f1253ea5><script src=/looks/1.js?f1253ea5><\/script>')}}catch{}</script><header><div class=top><a class=brand href="/index.html">Home</a><details class=menu><summary>Trials</summary><div><a href="/reports/u51/ossein-cage.html">Ossein Cage</a><a href="/reports/u51/lucent-citadel.html">Lucent Citadel</a><a href="/reports/u51/sanitys-edge.html">Sanity&#x27;s Edge</a><a href="/reports/u51/dreadsail-reef.html">Dreadsail Reef</a><a href="/reports/u51/rockgrove.html">Rockgrove</a><a href="/reports/u51/kynes-aegis.html">Kyne&#x27;s Aegis</a><a href="/reports/u51/sunspire.html">Sunspire</a><a href="/reports/u51/cloudrest.html">Cloudrest</a><a href="/reports/u51/asylum-sanctorium.html">Asylum Sanctorium</a><a href="/reports/u51/the-halls-of-fabrication.html">The Halls of Fabrication</a><a href="/reports/u51/maw-of-lorkhaj.html">Maw of Lorkhaj</a><a href="/reports/u51/sanctum-ophidia.html">Sanctum Ophidia</a><a href="/reports/u51/hel-ra-citadel.html">Hel Ra Citadel</a><a href="/reports/u51/aetherian-archive.html">Aetherian Archive</a></div></details></div><h1>Privacy and legal</h1><p>Last changed on January 2, 2027</p></header><main class=legal>
+<p><strong>In short:</strong> there are no accounts, ads, cookies or analytics here. We collect nothing about visitors, so there is nothing to sell or share.</p>
+<h2>What stays in your browser</h2>
+<p>Your browser remembers the look and the class you picked, whether you closed the bar at the bottom, and the skill icons, so that pages load faster. None of this is sent to us. It is gone when you clear the data of this site in your browser.</p>
+<h2>Who else is involved</h2>
+<ul><li><strong>GitHub</strong> hosts this site and logs the IP address of every visitor for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>). We do not get to see those logs.</li>
+<li><strong>ESO-Hub</strong> provides the tooltips of skills and sets on the trial pages (<a href="https://pathfindermediagroup.com/privacy">its privacy policy</a>). Once you point at a skill or set, it gets its name, your IP address, your browser's name and the address of this site. Before that, it gets nothing.</li>
+<li><strong>Google Fonts</strong> provides the font of these tooltips, and then gets your IP address and your browser's name (<a href="https://developers.google.com/fonts/faq/privacy">its privacy notes</a>).</li>
+<li><strong>ESO Logs</strong> and <strong>Buy Me a Coffee</strong> are only links. They learn about you when you click them, and their own policies apply.</li></ul>
+<h2>Players shown here</h2>
+<p>Names, teams, gear, skills and results come from logs that are public on ESO Logs. Who is anonymous there is anonymous here. You can hide your character in <a href="https://www.esologs.com/profile">your profile on ESO Logs</a>. To have your name removed from this site, <a href="https://github.com/vyoungnyc/esometa/issues">tell us on GitHub</a>.</p>
+<h2>Legal</h2>
+<p>ESO Builds is an unofficial fan site. It is not affiliated with, endorsed by or sponsored by ZeniMax Media, ESO Logs or ESO-Hub. Bethesda, ESO, The Elder Scrolls, The Elder Scrolls Online and ZeniMax are trademarks of the ZeniMax group of companies. Images and names from the game belong to them.</p>
+<p>The data is shown as it is, without any guarantee that it is complete or correct.</p>
+<p>Design and texts of this site: © 2027 ESO Builds</p></main><script>const shut=but=>document.querySelectorAll(".menu[open]").forEach(m=>m==but||(m.open=false));
+addEventListener("pointerdown",e=>shut(e.target.closest(".menu")));addEventListener("keydown",e=>e.key=="Escape"&&shut());
+for(const m of document.querySelectorAll(".menu")){m.addEventListener("mouseleave",()=>shut());
+m.addEventListener("focusout",e=>e.relatedTarget&&!m.contains(e.relatedTarget)&&shut())}</script></html>
